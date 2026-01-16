@@ -2,24 +2,19 @@ import jwt from "jsonwebtoken";
 
 const auth = (req, res, next) => {
   try {
-    const authHeader = req.headers.authorization;
+    const authHeader = req.headers.authorization; // get auth header
 
     if (!authHeader || !authHeader.startsWith("JWT "))
-      return res.status(401).json({ message: "No token provided" });
+      return res.status(401).json({ message: "No token provided" }); // no token
 
-    const token = authHeader.split(" ")[1];
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const token = authHeader.split(" ")[1]; // extract token
+    const decoded = jwt.verify(token, process.env.JWT_SECRET); // verify token
 
-    req.user = decoded;
-    next();
+    req.user = decoded; // attach user to request
+    next(); // continue to next middleware
   } catch (error) {
-    res.status(401).json({ message: "Invalid token" });
+    res.status(401).json({ message: "Invalid token" }); // token invalid
   }
 };
 
-export default auth;
-
-// {
-//   "token": ""
-// eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NmE2YmM4ZmY0OGMwZDQ2Y2IzMjcwMiIsImlhdCI6MTc2ODU4MjMyOH0.eiJ4TrDAYLc6ZUptbo8CFMrU0e8tJ645_vXTKJCRoZY
-// 696a61438da422e7c9575569
+export default auth; // export middleware
